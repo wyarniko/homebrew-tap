@@ -13,15 +13,14 @@ cask "skey" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "skey.app"
   binary "#{appdir}/skey.app/Contents/MacOS/skeyctl"
 
   # The release is ad-hoc signed and not notarized, so Gatekeeper would block the first launch.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/skey.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/skey.app"]
   end
 
   uninstall quit: "dev.skey.app"
